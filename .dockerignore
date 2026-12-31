@@ -1,0 +1,11 @@
+data/
+.git/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.deb
+.DS_Store

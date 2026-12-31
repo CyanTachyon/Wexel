@@ -1,0 +1,26 @@
+services:
+  wexel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wexel:local
+    container_name: wexel
+    hostname: ${WEXEL_HOSTNAME:-wexel-desktop}
+    init: true
+    restart: unless-stopped
+    shm_size: "1g"
+    ports:
+      - "${WEXEL_BIND_HOST:-127.0.0.1}:${WEXEL_API_PORT:-8787}:8787"
+      - "${WEXEL_BIND_HOST:-127.0.0.1}:${WEXEL_NOVNC_PORT:-6080}:6080"
+    volumes:
+      - ./data:/data
+    environment:
+      WEXEL_API_TOKEN: ${WEXEL_API_TOKEN:-}
+      WEXEL_ALLOWLIST: ${WEXEL_ALLOWLIST:-文件传输助手}
+      WEXEL_ALLOW_ALL_UNSAFE: ${WEXEL_ALLOW_ALL_UNSAFE:-false}
+      WEXEL_RATE_LIMIT_PER_MIN: ${WEXEL_RATE_LIMIT_PER_MIN:-12}
+      WEXEL_READ_BACKEND: ${WEXEL_READ_BACKEND:-auto}
+      WEXEL_AUTO_CLICK_LOGIN: ${WEXEL_AUTO_CLICK_LOGIN:-true}
+      WEXEL_POLL_INTERVAL: ${WEXEL_POLL_INTERVAL:-2.5}
+      WEXEL_WEBHOOK_URL: ${WEXEL_WEBHOOK_URL:-}
+      WEXEL_VNC_PASSWORD: ${WEXEL_VNC_PASSWORD:-}

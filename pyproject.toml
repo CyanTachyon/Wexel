@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wexel"
+version = "0.1.0"
+description = "Dockerized headless GUI bridge & MCP server for official Linux WeChat 4.x"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "CyanTachyon" }]
+keywords = ["wechat", "mcp", "docker", "headless", "sqlcipher", "ocr", "ai-agent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "httpx>=0.27.0",
+    "cryptography>=42.0.0",
+    "pillow>=10.4.0",
+    "numpy>=1.26.0",
+    "mss>=9.0.1",
+    "rapidocr-onnxruntime>=1.3.24",
+    "mcp>=1.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/CyanTachyon/Wexel"
+Repository = "https://github.com/CyanTachyon/Wexel"
+Issues = "https://github.com/CyanTachyon/Wexel/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["wexel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
