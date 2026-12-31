@@ -7,16 +7,16 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install system libs & dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends libsqlcipher1 libzstd1
+          sudo apt-get install -y -qq --no-install-recommends sqlcipher libzstd1
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
       - name: Bytecode compile check
